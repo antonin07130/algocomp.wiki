@@ -1,5 +1,5 @@
 
-# 1st sort : Push B to the right
+# Push B to the right
 
  
  * Main loop : we start from the right of the initialised band, and every-time we see a symbol which is not `B`, we look for the first `B` further on the left, and we switch. then we move to the next symbol on the left.
