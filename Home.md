@@ -41,11 +41,76 @@ To start we have the following data on the tape :
     ^
     head
 ```
-To implement 1. :
-we can start by filling the line with RJB patterns. As we start by writing Rs they are more likely to be more numerous than Js which are more likely to be more numerous than Bs (because we "cut" the last word earlier) :
 
-if 
+#### Fill the word with repetitions of RJB patterns.
+we can start by filling the line with RJB patterns. As we start by writing Rs they are more likely to be more numerous than Js which are more likely to be more numerous than Bs (because we "cut" the last word earlier) :
+  
  * if `k%3 = 0`, then the last motif was completely written, we have as many R as J as B :  `r = j = b = k/3`
  * if `k%3 = 1`, then the last motif was just started : we have one additional R :  `r >= j` and  `j = b`
  * if `k%3 = 2`, then the last motif was just started : we have one additional R :  `r = j`  and  `j >= b`
+
+The implementation is quite simple, when we see an X, we alternatively replace it by R, J or B, the state of the machine cycles between (I have just put an R, I have just put a J, I have just put a B).
+
+![initialize Turing machine](https://raw.githubusercontent.com/antonin07130/algocomp/master/wiki/initialize.png)
+
+##### Complexity
+
+We go through the word once, visiting each symbol exactly once, it has a complexity `o(k)`.
+
+##### Illustration
+
+sample input :
+```
+ ####XXXXXXXXXX######
+    ^
+    head
+```
+
+sample output :
+```
+ ####RJBRJBRJBR######
+               ^
+               head
+```
+
+#### 1st sort : Push B to the right
+
+ 
+ * Main loop : we start from the right of the initialised band, and every-time we see a symbol which is not `B`, we look for the first `B` further on the left, and we switch. then we move to the next symbol on the left.
+
+ * End condition : We are done sorting `B`s when there is no `B` further on the left after having read something that is not a `B` on the right.
+
+![sort Bs Turing machine](https://raw.githubusercontent.com/antonin07130/algocomp/master/wiki/sort_b.png)
+
+The top branch is taken when we detect an switch a 'J'. Note that we use a `j` (small caps) as a marker to find the return position for the switch and where to place the `B` we took from the left of the band. This has a side effect : the last symbol is not switched as there is no `B` to switch with (see end condition).
+
+Similarly, the bottom branch is taken wen we detect an 'R'.
+
+##### Complexity
+
+We go through the word once.
+For the first J or R, we go 2 steps away on the left, and back,
+For the second J or R, we go 2 + 2 steps away on the left, and back,
+For the third J or R, we go 2 + 2 + 2 steps away on the left, and back,
+
+ then for the second not `B`, we go 2 * 2 steps on the visiting each symbol exactly once, it has a complexity `o(k)`.
+
+
+##### Illustration
+
+sample input
+```
+ ####RJBRJBRJBR######
+               ^
+               head
+```
+
+sample output (note the small j)
+```
+ ####RJjRJRRBBB######
+    ^
+    head
+```
+
+
 
