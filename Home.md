@@ -93,9 +93,16 @@ We go through 1/3rd of the word once, and should stop after that (we are sorting
  * For the second `J` or `R`, we go `2 + 2` steps away on the left, and back,
  * For the third `J` or `R`, we go `2 + 2 + 2` steps away on the left, and back,
  * For the fourth `J` or `R`, we go `2 + 2 + 2 + 2` steps away on the left, and back,
+  
 ...
+  
  * For the `i`th `J` or `R`, we go `2 * I` steps away on the left, and back,
+  
+...
+  
 `k/3` times
+
+  
 
 If we put `U(0) = 2`, `U(1) = 2 + 2` ... `U(k) = 2*(k-1)`, we have approximatively `2 * [ U(0) + U(1) + ... U(k/3-1) ]` operations.
 
