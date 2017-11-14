@@ -1,5 +1,5 @@
 
-#### 1st sort : Push B to the right
+# 1st sort : Push B to the right
 
  
  * Main loop : we start from the right of the initialised band, and every-time we see a symbol which is not `B`, we look for the first `B` further on the left, and we switch. then we move to the next symbol on the left.
@@ -13,7 +13,7 @@ The top branch is taken when we detect an switch a 'J'. Note that we use a `j` (
 Similarly, the bottom branch is taken wen we detect an 'R'.
 
 
-##### Illustration
+## Illustration
 
 sample input
 ```
@@ -30,7 +30,7 @@ sample output (note the small j)
 ```
 
 
-##### Complexity
+## Complexity
 
 We go through 1/3rd of the word once, and should stop after that (we are sorting the B which is the rightmost part of the word and our stop condition makes sure that we do not loop when there are no Bs remaining to sort in the word).
  * For the first `J` or `R`, we go `2` steps away on the left, and back,
