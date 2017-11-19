@@ -49,6 +49,9 @@ I did not study the moving counter solutions we talked about in work sessions, w
 In a very restrictive set of instances, I found a way to solve this problem with a n*log(n) complexity. This only works on instances where `k=3*3*l` with  `1 <= l < +infinity` so `r =3l` `j=3l` and  `b=3l`.
 
 
+#### 1st step, separe the initial word in 3 :
+
+
 The idea would be to mark the first character every 3 character. Then redo the same operation on the marked characters to select only one character every 3 marked characters and so on.
 
 
@@ -81,4 +84,9 @@ The idea would be to mark the first character every 3 character. Then redo the s
 Notes :
 
  * At first, I though of a simpler algorithm without in between pass checks, the would stop when only one M remains in the final word. But depending on the initial word length, we would end up in trivial and wrong solutions, selecting the first character of the word instead of the first of the last third.
+
+
+#### 2nd step, fill the flag with RJB :
+
+This step is very simple : between the first `M` and the second `M`, we fill with `R`s, then between the second `M` and the third, with `J`s, and the rest of the band with `B`s.
 
