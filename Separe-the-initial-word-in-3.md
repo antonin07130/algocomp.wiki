@@ -29,7 +29,7 @@ This is also used to return the Turing machine pointer back to the beginning of 
 
 # Illustration
 
-* initial band (note that there are `27` characters (`3^2`))
+* initial band (_note that there are `27` characters (`3^2`)_)
 ```
  ####XXXXXXXXXXXXXXXXXXXXXXXXXXX######
     ^
@@ -55,16 +55,15 @@ This is also used to return the Turing machine pointer back to the beginning of 
 * In between passes : check if only 3 `M`s in the word, if so, we have found our 3 thirds. In this example, we have only 3 `M`s in our resulting word : we can go to the second part of the algorithm : fill with Flag letters.
 
 
-Notes :
-
- * At first, I though of a simpler algorithm without in between pass checks, the would stop when only one M remains in the final word. But depending on the initial word length, we would end up in trivial and wrong solutions, selecting the first character of the word instead of the first of the last third.
-
-
 # Complexity
 
-How many passes on the word : if the word has `k=3^l` characters, then we need `log3(k) = l` passes (which are divisions by 3) to reduce to only 3 marked characters.
+How many passes on the word (for steps `A` and `B` which are equivalent) : if the word has `k=3^l` characters, then we need `log3(k) = l` passes (which are divisions by 3) to reduce to only 3 marked characters.
+
+  
+
 Each division is a step that reads the whole band back and forth (`2k` operations). Thus, the complexity of our algorithm is proportional to `2klog(k)`, we can say that our algorithm has a `O(k*log(k))` complexity.
 
+  
 Notes :
- * a demonstration of the complexity of our algorithm can also be carried out by recursive induction. Initial case, l=2, subsequent case l=3, and proof that Cplx(3^(l+1)) = Cplx(3^l) + 1 = log3(l+1) 
- * that we can always reduce the complexity of our algorithm using a different alphabet (speedup theorem). 
+ * _a demonstration of the complexity of our algorithm can also be carried out by recursive induction. Initial case, l=2, subsequent case l=3, and proof that Cplx(3^(l+1)) = Cplx(3^l) + 1 = log3(l+1)._
+ * _we could have tried a speedup here compressing our alphabet : XXX -> X, XXM -> M._
