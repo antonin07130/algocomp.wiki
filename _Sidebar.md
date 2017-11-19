@@ -1,10 +1,10 @@
 [Home](https://github.com/antonin07130/algocomp/wiki)
   * [Problem Analysis](https://github.com/antonin07130/algocomp/wiki/Problem-analysis)
   * Implementations
-    * O(n^2)
+    * [O(n^2)](https://github.com/antonin07130/algocomp/wiki/O%28n%5E2%29-implementation)
       * [O(n^2) : first step](https://github.com/antonin07130/algocomp/wiki/Initialize-the-band)
       * [O(n^2) : second step](https://github.com/antonin07130/algocomp/wiki/First-Sort-(push-Bs))
       * [O(n^2) : third step](https://github.com/antonin07130/algocomp/wiki/Second-sort-:-push-Rs)
-    * O(nlog(n))
+    * [O(nlog(n))](https://github.com/antonin07130/algocomp/wiki/O%28nlog%28n%29%29-implementation)
       * [O(n^2) : first step](https://github.com/antonin07130/algocomp/wiki/Separe-the-initial-word-in-3)
       * [O(n^2) : second step](https://github.com/antonin07130/algocomp/wiki/Fill-the-flag-with-RJB)
