@@ -1,6 +1,6 @@
 [Home](https://github.com/antonin07130/algocomp/wiki)
   * [Problem Analysis](https://github.com/antonin07130/algocomp/wiki/Problem-analysis)
-  * Implementations
+  * [Implementations](https://github.com/antonin07130/algocomp/wiki/O%28nlog%28n%29%29-implementation)
     * [O(n^2)](https://github.com/antonin07130/algocomp/wiki/O%28n%5E2%29-implementation)
       * [O(n^2) : first step](https://github.com/antonin07130/algocomp/wiki/Initialize-the-band)
       * [O(n^2) : second step](https://github.com/antonin07130/algocomp/wiki/First-Sort-(push-Bs))
