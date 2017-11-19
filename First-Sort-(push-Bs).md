@@ -50,5 +50,5 @@ We go through 1/3rd of the word once, and should stop after that (we are sorting
 
 If we put `U(0) = 2`, `U(1) = 2 + 2` ... `U(k) = 2*(k-1)`, we have approximatively `2 * [ U(0) + U(1) + ... U(k/3-1) ]` operations.
 
-We recognise the sum of an arithmetic series of reason 2, which is unfortunately quadratic : our complexity is in `o(k^2)`
+We recognise the sum of an arithmetic series of reason 2, which is unfortunately quadratic : our complexity is in `O(k^2)`
 
