@@ -40,7 +40,7 @@ We go through 1/3rd of the word once, and should stop after that (we are sorting
   
 ...
   
- * For the `i`th `J` or `R`, we go `2 * I` steps away on the left, and back,
+ * For the `i`th `J` or `R`, we go `2 * i` steps away on the left, and back,
   
 ...
   
