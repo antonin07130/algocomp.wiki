@@ -43,33 +43,42 @@ TODO (same thing as 2nd step).
 
 ### o(nlog(n)) implementation
 
-In a very restrictive set of instances, there is a way to solve this problem wit a n*log(n) complexity. I did not select the moving counter solutions which are overcomplicated for a 1 band Turing machine.
+I did not study the moving counter solutions we talked about in work sessions, which are overcomplicated for a 1 band Turing machine.
 
-The idea would be to mark a box every 3 box. Then redo the same operation on the marked box to select only one marked box every 3 marked boxes and so on.
 
+In a very restrictive set of instances, I found a way to solve this problem with a n*log(n) complexity. This only works on instances where `k=3*3*l` with  `1 <= l < +infinity` so `r =3l` `j=3l` and  `b=3l`.
+
+
+The idea would be to mark the first character every 3 character. Then redo the same operation on the marked characters to select only one character every 3 marked characters and so on.
+
+
+* initial band (note that there are 9 characters (3*3*3))
 ```
  ####XXXXXXXXXXXXXXXXXXXXXXXXXXX######
     ^
     head
 ```
 
-1st pass : mark (with `m`) every 3 character and back to first m. Replace any unknown character (but `#`) by `X`
+* 1st pass : mark (with `M`) every 3 character. Replace any unknown character (but `#`) by `X`
 ```
- ####XXmXXmXXmXXmXXmXXmXXmXXmXXm######
-       ^
-       head
-```
-
-2nd pass : mark (with M) every 3 marked character and replace unmarked by X and back to first M
-```
- ####XXXXXXXXMXXXXXXXXMXXXXXXXXM######
-             ^
-             head
+ ####MXXMXXMXXMXXMXXMXXMXXMXXMXX######
+                                ^
+                                head
 ```
 
-3rd pass : same as 1st pass with one exit condition : only 3 M detected on the band : select the first M when going back.
+* In between passes : check if only 3 `M`s in the word, if so, we have found our 3 thirds, otherwise we go for another pass :
+
+* 2nd pass : mark (with M) every 3 marked character and replace unmarked (during this pass) by X.
 ```
- ####XXXXXXXXMXXXXXXXXXXXXXXXXXX######
-             ^
-             head
+ ####MXXXXXXXXMXXXXXXXXMXXXXXXXX######
+    ^
+    head
 ```
+
+* In between passes : check if only 3 `M`s in the word, if so, we have found our 3 thirds. In this example, we have only 3 `M`s in our resulting word : we can go to the second part of the algorithm : fill with Flag letters.
+
+
+Notes :
+
+ * At first, I though of a simpler algorithm without in between pass checks, the would stop when only one M remains in the final word. But depending on the initial word length, we would end up in trivial and wrong solutions, selecting the first character of the word instead of the first of the last third.
+
