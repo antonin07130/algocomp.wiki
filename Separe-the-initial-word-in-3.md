@@ -1,6 +1,31 @@
+# Description
+ * Step `A` : Initial : The idea would be to mark the first character every 3 character. Initially we work on `X` characters.
 
-The idea would be to mark the first character every 3 character. Then redo the same operation on the marked characters to select only one character every 3 marked characters and so on.
+  
+![OneOverThreeX](https://github.com/antonin07130/algocomp/blob/master/wiki/nlogn/OneOverThreeX.png)
 
+  
+
+ * Step `B` : repeating : Then check if we have divided our input word in 3 equal parts already :
+We know that we separated our flag in 3 equal parts when we only have 3 `M` markers remaining on our band after a division step.
+  
+    * If we we have divided our input in 3 equal parts, we go back to the beginning of the band, and mark the initial padding character with `O` to indicate that we can go to the next stage of our algorithm : [Fill the flag with RJB](https://github.com/antonin07130/algocomp/wiki/Fill-the-flag-with-RJB)
+    * Otherwise, we just return to the beginning of the tape, and run the step `C`.
+
+ We implemented a very simple algorithm that checks that we only have 3 M's in our band in one pass :
+  
+![Only3M](https://github.com/antonin07130/algocomp/blob/master/wiki/nlogn/Only3M.png)
+
+  
+
+ * step `C` : repeating : If we have not divided our flag in 3 equal parts yet, we redo the same operation on the marked characters `M` to select only one character every 3 marked characters. Then we check if we are done (step `B`) and repeat...
+
+![OneOverThreeM](https://github.com/antonin07130/algocomp/blob/master/wiki/nlogn/OneOverThreeM.png)
+
+
+
+
+This is also used to return the Turing machine pointer back to the beginning of the word.
 
 # Illustration
 
