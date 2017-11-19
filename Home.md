@@ -6,7 +6,7 @@
 
 Use the Turing machine simulator to create a machine capable of writing an ordered repetition of letters.
 
-The goal is to write the `R(r)J(j)B(b)` with `R(l) = RRR..R (r times)`, `J=JJJ..J (j times)` and `B=BBB..B(b times)`. we want `r+j+b = k` and `r<= j <= r+1` and `r <= b = r+1`.
+The goal is to write the `R(r)J(j)B(b)` with `R(l) = RRR..R (r times)`, `J=JJJ..J (j times)` and `B=BBB..B(b times)`. We want `r+j+b = k` and `r<= j <= r+1` and `r <= b = r+1`.
 
 
 ## [Analysis](https://github.com/antonin07130/algocomp/wiki/Problem-analysis)
@@ -36,9 +36,18 @@ This section explains in details the algorithm to fill the initial word with rep
 
 This section explains in details the algorithm to sort `B`s and keep them on the "right" of the word.
 
-#### 3rd step : [2nd sort : Push R to the left](https://github.com/antonin07130/algocomp/wiki/First-Sort-(push-Bs))
+#### 3rd step : [2nd sort : Push R to the left](https://github.com/antonin07130/algocomp/wiki/Second-sort-:-push-Rs)
 
-TODO (same thing as 2nd step).
+This step is very similar to the second step.
+
+
+#### Final complexity evaluation :
+
+ * First step : `O(k)`,
+ * Second step : `O(k^2)`,
+ * Third step : `O(k^2)`.
+
+**This algorithm is in `O(k^2)`.**
 
 
 ### O(nlog(n)) implementation
@@ -56,3 +65,11 @@ In this step, we use `M` markers to separate our input in 3 equal parts.
 #### 2nd step, [Fill the flag with RJB](https://github.com/antonin07130/algocomp/wiki/Fill-the-flag-with-RJB) :
 
 In this step, using the markers from the previous step, we fill the flag with `R`s `J`s `B`s, giving it it's final form.
+
+
+#### Final complexity evaluation :
+
+ * First step : `O(klog3(k))`,
+ * Second step : `O(k)`.
+
+**This algorithm is in `O(klog3(k))`.**
