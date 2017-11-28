@@ -6,5 +6,5 @@
       * [O(n^2) : second step](https://github.com/antonin07130/algocomp/wiki/First-Sort-(push-Bs))
       * [O(n^2) : third step](https://github.com/antonin07130/algocomp/wiki/Second-sort-:-push-Rs)
     * [O(nlog(n))](https://github.com/antonin07130/algocomp/wiki/O%28nlog%28n%29%29-implementation)
-      * [O(n^2) : first step](https://github.com/antonin07130/algocomp/wiki/Separe-the-initial-word-in-3)
-      * [O(n^2) : second step](https://github.com/antonin07130/algocomp/wiki/Fill-the-flag-with-RJB)
+      * [O(n*log(n)) : first step](https://github.com/antonin07130/algocomp/wiki/Separe-the-initial-word-in-3)
+      * [O(n) : second step](https://github.com/antonin07130/algocomp/wiki/Fill-the-flag-with-RJB)
